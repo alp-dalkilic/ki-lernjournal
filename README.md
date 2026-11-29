@@ -2,7 +2,7 @@
 
 **Öffentliches Lernjournal auf dem Weg zur KI-Expertise — dokumentiert seit 11.05.2026.**
 
-> **Aktueller Stand (19.11.2026, Lerntag 80):** Das Fundament steht (Python, lineare Algebra, Andrew Ng Course 1). Zurzeit arbeite ich an neuronalen Netzen (Andrew Ng Course 2) und habe mein erstes durchgängiges Projekt abgeschlossen: ein Credit-Scoring-Modell von den Rohdaten bis zur Bewertung in Euro. Als Nächstes folgt ein RAG-Prototyp. Details weiter unten.
+> **Aktueller Stand (19.11.2026, Lerntag 80):** Das Fundament steht (Python, linear algebra, Andrew Ng Course 1). Zurzeit arbeite ich an neural networks (Andrew Ng Course 2) und habe mein erstes durchgängiges Projekt abgeschlossen: ein credit scoring model von den Rohdaten bis zur evaluation in Euro. Als Nächstes folgt ein RAG-Prototyp. Details weiter unten.
 
 ## Wer schreibt das hier
 
@@ -16,55 +16,55 @@ Das Repo ist außerdem ein Angebot: Wer ähnliche Wege geht, findet hier Noteboo
 
 ## Projekt: Credit-Scoring (Oktober–November 2026)
 
-Mein erstes Projekt vom Rohdatensatz bis zur Bewertung. Es ist ein **Lernprojekt** auf einem öffentlichen Übungsdatensatz und nicht für echte Kreditentscheidungen bestimmt.
+Mein erstes Projekt vom Rohdatensatz bis zur evaluation. Es ist ein **Lernprojekt** auf einem öffentlichen Übungsdatensatz und nicht für echte Kreditentscheidungen bestimmt.
 
-**Worum es geht:** Ein Modell schätzt für einen Kreditantrag die Ausfallwahrscheinlichkeit. Ich habe es zweimal gebaut, einmal mit einer selbst geschriebenen logistischen Regression und einmal mit scikit-learn, und danach mit einem kleinen neuronalen Netz verglichen.
+**Worum es geht:** Ein Modell schätzt für einen Kreditantrag die probability of default. Ich habe es zweimal gebaut, einmal mit einer selbst geschriebenen logistic regression und einmal mit scikit-learn, und danach mit einem kleinen neural network verglichen.
 
-**Daten:** German Credit (OpenML „credit-g"): 1.000 vergebene Konsumentenkredite, 20 Merkmale, 30 % Ausfälle. 700 Kredite zum Lernen, 300 zum Testen.
+**Daten:** German Credit (OpenML „credit-g"): 1.000 vergebene Konsumentenkredite, 20 features, default rate 30 %. Training set 700 Kredite, test set 300 Kredite.
 
-**Ergebnis im Testteil (300 Kredite, davon 90 Ausfälle):**
+**Ergebnis auf dem test set (300 Kredite, davon 90 defaults):**
 
-| Modell | Richtig auf Lerndaten | Richtig auf Testdaten |
+| Modell | Accuracy training set | Accuracy test set |
 |---|---|---|
-| „Alle genehmigen" (kein Modell) | — | 70 % |
-| Logistische Regression (scikit-learn) | 79 % | 78 % |
-| Neuronales Netz 61 → 4 → 1 (TensorFlow) | 88 % | 71 % |
+| Baseline „alle genehmigen" (kein Modell) | — | 70 % |
+| Logistic regression (scikit-learn) | 79 % | 78 % |
+| Neural network 61 → 4 → 1 (TensorFlow) | 88 % | 71 % |
 
-- Die logistische Regression erkennt 48 der 90 Ausfälle und lehnt 23 von 210 guten Kunden zu Unrecht ab.
-- Das neuronale Netz hat die Lerndaten weitgehend auswendig gelernt (Overfitting) und ist auf neuen Daten kaum besser als gar kein Modell. Die logistische Regression bleibt das Modell der Wahl, auch weil sich ihre Gewichte je Merkmal nachvollziehen lassen.
+- Die logistic regression erkennt 48 der 90 defaults (recall 53 %) und lehnt 23 von 210 guten Kunden zu Unrecht ab (false positives).
+- Das neural network hat das training set weitgehend auswendig gelernt (overfitting) und ist auf neuen Daten kaum besser als die baseline. Die logistic regression bleibt das Modell der Wahl, auch weil sich ihre weights je feature nachvollziehen lassen.
 
 **Was ich dabei gelernt habe:**
 
-- Die Reihenfolge ist zwingend: erst in Lern- und Testteil aufteilen, dann alles Weitere nur aus dem Lernteil ableiten. Sonst sieht das Modell die Testdaten.
-- Der Datensatz enthält nur vergebene Kredite. Merkmale wie „kein Girokonto" wirken deshalb sicher, weil solche Kunden damals streng geprüft wurden. Das Modell beschreibt die alte Kreditpolitik, nicht das Risiko des Merkmals.
-- Eine Trefferquote sagt wenig, solange man sie nicht in Euro übersetzt und gegen „alle genehmigen" stellt.
+- Die Reihenfolge ist zwingend: erst der train-test split, dann alles Weitere nur aus dem training set ableiten. Sonst sieht das Modell das test set (data leakage).
+- Der Datensatz enthält nur vergebene Kredite. Features wie „kein Girokonto" wirken deshalb sicher, weil solche Kunden damals streng geprüft wurden (selection bias). Das Modell beschreibt die alte Kreditpolitik, nicht das Risiko des features.
+- Die accuracy sagt wenig, solange man sie nicht in Euro übersetzt und gegen die baseline „alle genehmigen" stellt.
 
-**Grenzen:** Der Datensatz ist nicht repräsentativ (30 % Ausfälle), die Wahrscheinlichkeiten sind nur innerhalb des Datensatzes kalibriert und lassen sich nicht direkt auf ein Portfolio mit niedrigerer Ausfallquote übertragen, der Testteil ist klein, und eine Prüfung auf Benachteiligung einzelner Gruppen hat nicht stattgefunden.
+**Limitations:** Der Datensatz ist nicht repräsentativ (default rate 30 %), die calibration der predicted probabilities gilt nur innerhalb des Datensatzes und lässt sich nicht direkt auf ein Portfolio mit niedrigerer default rate übertragen, das test set ist klein, und eine fairness-Prüfung (bias audit) einzelner Gruppen hat nicht stattgefunden.
 
-**Regulatorische Einordnung:** Bei einem Einsatz in der Kreditvergabe an Privatkunden wäre ein solches Modell ein Hochrisiko-KI-System nach der KI-Verordnung der EU (Anhang III Nummer 5 Buchstabe b). Für ein Lernprojekt gelten diese Pflichten nicht; die Lücken zu den dort verlangten Anforderungen stehen in der [Model Card](./MODEL_CARD.md), Abschnitt 8.
+**Regulatorische Einordnung:** Bei einem Einsatz in der Kreditvergabe an Privatkunden wäre ein solches Modell ein high-risk AI system nach dem EU AI Act (Annex III Nummer 5 Buchstabe b). Für ein Lernprojekt gelten diese Pflichten nicht; die Lücken zu den dort verlangten Anforderungen stehen in der [Model Card](./MODEL_CARD.md), Abschnitt 8.
 
-**Dateien:** [`notebooks/credid_scoring_v1.ipynb`](./notebooks/credid_scoring_v1.ipynb) (Daten, Vorverarbeitung, beide Regressionen, Bewertung) · [`notebooks/NN_exercise.ipynb`](./notebooks/NN_exercise.ipynb) (neuronales Netz) · [`requirements.txt`](./requirements.txt). Die Aufteilung nutzt `random_state=42`, das Netz den Seed 42.
+**Dateien:** [`notebooks/credid_scoring_v1.ipynb`](./notebooks/credid_scoring_v1.ipynb) (Daten, preprocessing, beide logistic regressions, evaluation) · [`notebooks/NN_exercise.ipynb`](./notebooks/NN_exercise.ipynb) (neural network) · [`requirements.txt`](./requirements.txt). Der train-test split nutzt `random_state=42`, das neural network den seed 42.
 
 ## Was hier liegt
 
-- `notebooks/` — Jupyter-Notebooks aus Übungen, Kursen und Projekten: Python-Grundlagen, NumPy, lineare Algebra bis zur PCA von Hand, Pandas, eigene Klassen, logistische Regression, scikit-learn, TensorFlow.
+- `notebooks/` — Jupyter-Notebooks aus Übungen, Kursen und Projekten: Python-Grundlagen, NumPy, linear algebra bis zur PCA von Hand, Pandas, eigene classes, logistic regression, scikit-learn, TensorFlow.
 - `Pythons/` — Python-Skripte aus der Anfangsphase (*Automate the Boring Stuff*).
 - `data/` — kleine Beispiel-Datensätze für Übungen (große Dateien via `.gitignore` ausgeschlossen).
 - `requirements.txt` — die verwendeten Pakete.
 
 ## Der Weg bisher
 
-- **Mai–Oktober 2026: Fundament.** Python (*Automate the Boring Stuff*, Kaggle Learn), lineare Algebra mit einer PCA, die ich Schritt für Schritt selbst programmiert habe, danach Andrew Ng Machine Learning Specialization, Course 1 (Supervised ML), abgeschlossen am 08.10.2026.
-- **Oktober 2026: Werkzeuge und erstes Projekt.** Pandas, eigene Klassen nach dem Muster von scikit-learn (`fit`, `transform`, `predict`), dann das Credit-Scoring-Projekt.
-- **November 2026: Neuronale Netze.** Andrew Ng Course 2, Wochen 1 und 2 abgeschlossen; das eigene Netz in NumPy und TensorFlow nachgebaut. Dazu der Einstieg in Sprachmodelle: wie ein LLM funktioniert.
+- **Mai–Oktober 2026: Fundament.** Python (*Automate the Boring Stuff*, Kaggle Learn), linear algebra mit einer PCA, die ich Schritt für Schritt selbst programmiert habe, danach Andrew Ng Machine Learning Specialization, Course 1 (Supervised ML), abgeschlossen am 08.10.2026.
+- **Oktober 2026: Werkzeuge und erstes Projekt.** Pandas, eigene classes nach dem Muster von scikit-learn (`fit`, `transform`, `predict`), dann das Credit-Scoring-Projekt.
+- **November 2026: Neural networks.** Andrew Ng Course 2, Wochen 1 und 2 abgeschlossen; das eigene neural network in NumPy und TensorFlow nachgebaut. Dazu der Einstieg in large language models: wie ein LLM funktioniert.
 
 ## Wie es weitergeht
 
 Den ursprünglichen 18-Monats-Plan habe ich nach der Fundament-Phase ersetzt. Ich plane jetzt in Abschnitten von drei Monaten und richte den nächsten Abschnitt an dem aus, was im vorigen wirklich getragen hat. Im laufenden Abschnitt (bis Mitte Januar 2027) stehen an:
 
-- Andrew Ng Course 2 abschließen (Modellbewertung, Regularisierung, Entscheidungsbäume).
-- Ein RAG-Prototyp: ein Sprachmodell beantwortet Fragen zu einem Gesetzestext mit Quellenangabe.
-- Was zwischen Prototyp und Betrieb liegt: Monitoring, Tests, Sicherheit, Kosten.
+- Andrew Ng Course 2 abschließen (model evaluation, regularization, decision trees).
+- Ein RAG-Prototyp (retrieval-augmented generation): ein LLM beantwortet queries zu einem Gesetzestext und nennt die source.
+- Was zwischen Prototyp und production liegt: monitoring, testing, security, cost.
 
 ## Mein Lernsystem
 
