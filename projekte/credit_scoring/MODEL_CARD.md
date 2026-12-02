@@ -1,6 +1,6 @@
 # Model Card — Credit Scoring (German Credit)
 
-Stand: 25.11.2026 · Lernprojekt von Alp Dalkilic · Notebooks: [`notebooks/credid_scoring_v1.ipynb`](./notebooks/credid_scoring_v1.ipynb), [`notebooks/NN_exercise.ipynb`](./notebooks/NN_exercise.ipynb)
+Stand: 25.11.2026 · Lernprojekt von Alp Dalkilic · Notebooks: [`credit_scoring_v1.ipynb`](./credit_scoring_v1.ipynb), [`NN_exercise.ipynb`](./NN_exercise.ipynb)
 
 Eine model card ist der Beipackzettel eines Modells: wofür es gebaut wurde, womit es gelernt hat, wie gut es ist und wofür man es nicht verwenden darf.
 
@@ -84,4 +84,4 @@ Das neural network hat das training set im Wesentlichen auswendig gelernt (overf
 
 ## 9 · Reproducibility
 
-[`requirements.txt`](./requirements.txt) · train-test split mit `random_state=42` · neural network mit `tf.keras.utils.set_random_seed(42)` · Notebooks `credid_scoring_v1.ipynb` und `NN_exercise.ipynb`.
+[`requirements.txt`](../../requirements.txt) · train-test split mit `random_state=42` · neural network mit `tf.keras.utils.set_random_seed(42)` · Notebooks `credit_scoring_v1.ipynb` und `NN_exercise.ipynb`.

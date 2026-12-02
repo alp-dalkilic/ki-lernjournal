@@ -41,13 +41,14 @@ Mein erstes Projekt vom Rohdatensatz bis zur evaluation. Es ist ein **Lernprojek
 
 **Limitations:** Der Datensatz ist nicht repräsentativ (default rate 30 %), die calibration der predicted probabilities gilt nur innerhalb des Datensatzes und lässt sich nicht direkt auf ein Portfolio mit niedrigerer default rate übertragen, das test set ist klein, und eine fairness-Prüfung (bias audit) einzelner Gruppen hat nicht stattgefunden.
 
-**Regulatorische Einordnung:** Bei einem Einsatz in der Kreditvergabe an Privatkunden wäre ein solches Modell ein high-risk AI system nach dem EU AI Act (Annex III Nummer 5 Buchstabe b). Für ein Lernprojekt gelten diese Pflichten nicht; die Lücken zu den dort verlangten Anforderungen stehen in der [Model Card](./MODEL_CARD.md), Abschnitt 8.
+**Regulatorische Einordnung:** Bei einem Einsatz in der Kreditvergabe an Privatkunden wäre ein solches Modell ein high-risk AI system nach dem EU AI Act (Annex III Nummer 5 Buchstabe b). Für ein Lernprojekt gelten diese Pflichten nicht; die Lücken zu den dort verlangten Anforderungen stehen in der [Model Card](./projekte/credit_scoring/MODEL_CARD.md), Abschnitt 8.
 
-**Dateien:** [`notebooks/credid_scoring_v1.ipynb`](./notebooks/credid_scoring_v1.ipynb) (Daten, preprocessing, beide logistic regressions, evaluation) · [`notebooks/NN_exercise.ipynb`](./notebooks/NN_exercise.ipynb) (neural network) · [`requirements.txt`](./requirements.txt). Der train-test split nutzt `random_state=42`, das neural network den seed 42.
+**Dateien:** [`projekte/credit_scoring/credit_scoring_v1.ipynb`](./projekte/credit_scoring/credit_scoring_v1.ipynb) (Daten, preprocessing, beide logistic regressions, evaluation) · [`projekte/credit_scoring/NN_exercise.ipynb`](./projekte/credit_scoring/NN_exercise.ipynb) (neural network) · [`requirements.txt`](./requirements.txt). Der train-test split nutzt `random_state=42`, das neural network den seed 42.
 
 ## Was hier liegt
 
 - `notebooks/` — Jupyter-Notebooks aus Übungen, Kursen und Projekten: Python-Grundlagen, NumPy, linear algebra bis zur PCA von Hand, Pandas, eigene classes, logistic regression, scikit-learn, TensorFlow.
+- `projekte/` — durchgängige Projekte, je Projekt ein eigener Ordner: `credit_scoring/` (credit scoring model und neural network) und `rag_ki_verordnung/` (RAG-Prototyp zur KI-Verordnung).
 - `Pythons/` — Python-Skripte aus der Anfangsphase (*Automate the Boring Stuff*).
 - `data/` — kleine Beispiel-Datensätze für Übungen (große Dateien via `.gitignore` ausgeschlossen).
 - `requirements.txt` — die verwendeten Pakete.
